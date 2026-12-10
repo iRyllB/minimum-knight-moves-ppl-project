@@ -1,14 +1,19 @@
+"""search for minimum-length knight routes."""
+
 from collections import deque
 
 from models import Coordinate, InfiniteChessboard, KnightPiece
 
 
 class MinimumKnightMovesSolver:
+    """find minimum routes using breadth-first search."""
+
     def __init__(self, board=None, knight=None):
         self.board = board if board is not None else InfiniteChessboard()
         self.knight = knight if knight is not None else KnightPiece()
 
     def min_moves(self, start, destination):
+        """return the minimum move count, or -1 if no route exists."""
         if start == destination:
             return 0
 
@@ -30,6 +35,7 @@ class MinimumKnightMovesSolver:
         return -1
 
     def shortest_path(self, start, destination):
+        """return a shortest route including both endpoints, or an empty list."""
         if start == destination:
             return [start]
 

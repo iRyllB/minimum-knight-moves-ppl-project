@@ -1,11 +1,16 @@
+"""handle input and coordinate the knight-move workflow."""
+
 from models import Coordinate
 from solver import MinimumKnightMovesSolver
 from visualizer import ConsoleBoardVisualizer
 
 
 class CoordinateInputParser:
+    """parse user-entered board coordinates."""
+
     @staticmethod
     def parse_coordinate(text, default=None):
+        """accept '[x, y]' or 'x, y', with an optional default."""
         cleaned = text.strip()
         if not cleaned:
             if default is not None:
@@ -23,6 +28,8 @@ class CoordinateInputParser:
 
 
 class KnightMovesApp:
+    """run the solver and optionally animate its route."""
+
     DEFAULT_START = Coordinate(0, 0)
 
     def __init__(self, solver=None, parser=None, visualizer=None):
@@ -33,17 +40,18 @@ class KnightMovesApp:
         )
 
     def run_interactive(self):
+        """collect coordinates and display the selected result."""
         print("=== Minimum Knight's Moves (Infinite Board) ===")
 
         while True:
-            mode = input("Choose [s]imulation mode or [r]eal time: ").strip().lower()
+            mode = input("Choose [s]imulation or [q]uick result: ").strip().lower()
             if mode in ("s", "simulation", "simulation mode"):
                 simulation = True
                 break
-            if mode in ("r", "real-time", "real time"):
+            if mode in ("q", "quick", "quick result", "r", "real-time", "real time"):
                 simulation = False
                 break
-            print("Please enter 's' for simulation or 'r' for real-time.")
+            print("Please enter 's' for simulation or 'q' for a quick result.")
 
         raw_start = input("Enter starting coordinate [x, y] (press Enter for [0, 0]): ")
         start = self.parser.parse_coordinate(raw_start, default=self.DEFAULT_START)
@@ -67,6 +75,7 @@ class KnightMovesApp:
 
 
 def main():
+    """start the interactive application."""
     app = KnightMovesApp()
     try:
         app.run_interactive()
