@@ -127,6 +127,9 @@ class ConsoleBoardVisualizer:
         )
 
     def animate(self, path):
+        if not path:
+            raise ValueError("Cannot animate an empty path.")
+
         path_positions = set(path)
         for move_number, current in enumerate(path):
             self._render_frame(path, path_positions, current, move_number)
