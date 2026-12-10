@@ -10,6 +10,17 @@ class ConsoleBoardVisualizer:
     VIEW_SIZE_LIMIT = 13
     VIEW_RADIUS = 5
     FRAME_DELAY_SECONDS = 0.35
+    BANNER_TEXT = "THE POWER OF OOP"
+    BANNER_FONT = {
+        "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+        "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+        "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+        "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+        "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+        "W": ("10001", "10001", "10001", "10101", "10101", "10101", "01010"),
+        "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+        "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
+    }
 
     def __init__(self):
         self.use_ansi = self._enable_ansi()
@@ -42,12 +53,27 @@ class ConsoleBoardVisualizer:
             return text
         return f"\033[{code}m{text}\033[0m"
 
+    def _render_banner(self):
+        for row in range(7):
+            letters = []
+            for character in self.BANNER_TEXT:
+                if character == " ":
+                    letters.append("   ")
+                else:
+                    pattern = self.BANNER_FONT[character][row]
+                    letters.append(
+                        "".join("#" if pixel == "1" else " " for pixel in pattern)
+                    )
+            print(self._color(" ".join(letters).rstrip(), "96"))
+        print()
+
     def _render_frame(self, path, path_positions, current, move_number):
         if self.use_ansi:
             print("\033[2J\033[H", end="")
         else:
             print()
 
+        self._render_banner()
         destination = path[-1]
         print(f"Knight's shortest path: move {move_number}/{len(path) - 1}")
 
